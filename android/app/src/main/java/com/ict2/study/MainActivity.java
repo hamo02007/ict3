@@ -68,12 +68,12 @@ public class MainActivity extends Activity {
     public class Bridge {
         @JavascriptInterface
         public void immersive(final boolean on) {
-            runOnUiThread(() -> setImmersive(on));
+            runOnUiThread(() -> setImmersiveMode(on));
         }
     }
 
     @SuppressWarnings("deprecation")
-    private void setImmersive(boolean on) {
+    private void setImmersiveMode(boolean on) {
         Window w = getWindow();
         if (Build.VERSION.SDK_INT >= 30) {
             WindowInsetsController c = w.getInsetsController();
